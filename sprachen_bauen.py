@@ -691,9 +691,9 @@ SEITEN = {
         'de': ('Life &amp; Business Coaching in Düsseldorf — Andreia da Costa',
                'Life &amp; Business Coaching in Düsseldorf und online: Einzelcoaching, Finanzcoaching und Retreats. Erstgespräch kostenlos.'),
         'en': ('Life &amp; Business Coaching in Düsseldorf — Andreia da Costa',
-               'Life &amp; business coaching in Düsseldorf and online: one-to-one coaching, financial coaching and retreats. First conversation free.'),
+               'Life &amp; business coaching in Düsseldorf and online: one-to-one coaching, hypnosis, financial coaching and retreats. First conversation free.'),
         'pt': ('Life &amp; Business Coaching em Düsseldorf — Andreia da Costa',
-               'Life &amp; Business Coaching em Düsseldorf e online: sessões individuais, coaching financeiro e retiros. Primeira conversa gratuita.'),
+               'Life &amp; Business Coaching em Düsseldorf e online: sessões individuais, hipnose, coaching financeiro e retiros. Primeira conversa gratuita.'),
     },
     'hnc': {
         'de': ('hnc in Düsseldorf — Körperarbeit mit Andreia da Costa',

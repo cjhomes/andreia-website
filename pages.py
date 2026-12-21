@@ -252,7 +252,7 @@ FINANZ = '''
         <p>Wir arbeiten in Etappen, mit konkreten Schritten zwischen den Terminen. Wie viele es werden, hängt davon ab, was du vorhast.</p>
       </div>
     </div>
-    <p class="meta tbd" style="max-width:620px;margin-top:44px;" title="Beispielwert — wird gemeinsam festgelegt">Einzelsitzung · {{preise.finanzcoaching_dauer}} · vor Ort in Düsseldorf oder online · {{preise.finanzcoaching}}</p>
+    <p class="meta" style="max-width:620px;margin-top:44px;">Einzelsitzung · {{preise.finanzcoaching_dauer}} · vor Ort in Düsseldorf oder online · {{preise.finanzcoaching}}</p>
   </div>
 </section>
 
