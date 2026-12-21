@@ -606,6 +606,9 @@ TEXTE += [
 
 
 WERTE = [
+    ('Hypnose', 'Hypnosis', 'Hipnose'),
+    ('90 Minuten · einzeln buchbar', '90 minutes · bookable on its own',
+     '90 minutos · reservável em separado'),
     ('60 Minuten', '60 minutes', '60 minutos'),
     ('1 Stunde', '1 hour', '1 hora'),
     ('90 Minuten', '90 minutes', '90 minutos'),
@@ -614,6 +617,7 @@ WERTE = [
     ('kostenlos', 'free', 'gratuito'),
     # Preise: im Englischen steht das Zeichen vorn und das Tausendertrennzeichen
     # ist ein Komma; Portugiesisch schreibt es wie Deutsch.
+    ('120 €', '€120', '120 €'),
     ('110 €', '€110', '110 €'),
     ('90 €', '€90', '90 €'),
     ('150 €', '€150', '150 €'),
@@ -668,6 +672,9 @@ WERTE = [
 # Die langen Paket-Beschreibungen stehen ungekürzt in inhalte.json; sie werden
 # unten aus der Datei gelesen, damit hier kein Text doppelt gepflegt wird.
 PAKET_TEXTE = {
+    'Hypnose': (
+        'A session in deep relaxation, with your attention turned inward. When it fits is something we decide together.',
+        'Uma sessão em relaxamento profundo, com a atenção voltada para dentro. Quando faz sentido, decidimos em conjunto.'),
     'Innere Klarheit': (
         'These four hours aren’t about concepts or techniques. They’re about you arriving back with yourself.',
         'Nestas quatro horas não se trata de conceitos nem de técnicas. Trata-se de voltares a chegar a ti.'),

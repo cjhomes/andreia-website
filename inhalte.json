@@ -26,6 +26,12 @@
       "preis": "90 €"
     },
     {
+      "name": "Hypnose",
+      "umfang": "90 Minuten · einzeln buchbar",
+      "text": "Eine Sitzung in tiefer Entspannung, in der die Aufmerksamkeit nach innen geht. Wann sie passt, entscheiden wir gemeinsam.",
+      "preis": "120 €"
+    },
+    {
       "name": "Innere Klarheit",
       "umfang": "4 × 60 Minuten",
       "text": "In diesen 4 Stunden geht es nicht um Konzepte oder Techniken. Es geht darum, dass du wieder bei dir ankommst.",

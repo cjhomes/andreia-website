@@ -221,7 +221,8 @@ def nav_for(slug, code):
     """
     n = NAV
     if slug != 'index':
-        for anchor in ('fuerwen', 'angebot', 'retreats', 'ueber', 'ablauf', 'stimmen', 'kontakt'):
+        for anchor in ('fuerwen', 'angebot', 'pakete', 'retreats', 'ueber', 'ablauf',
+                       'stimmen', 'kontakt'):
             n = n.replace(f'href="#{anchor}"', f'href="index.html#{anchor}"')
         n = n.replace('href="#finanzen"', 'href="finanzcoaching.html"')
         n = n.replace('class="brand" href="#"', 'class="brand" href="index.html"')
