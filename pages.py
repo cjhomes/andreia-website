@@ -119,6 +119,11 @@ FRAGEN = '''
       </div>
 
       <div class="f">
+        <h3>Was ist Hypnose, und verliere ich dabei die Kontrolle?</h3>
+        <div class="a"><p>Nein. Hypnose ist ein natürlicher Zustand tiefer Entspannung, in dem die Aufmerksamkeit nach innen gerichtet ist — du kennst ihn vom Tagträumen. Du bleibst jederzeit bei vollem Bewusstsein, kannst antworten und entscheidest selbst, welche Schritte du gehst. Eine Sitzung dauert {{preise.hypnose_dauer}} und kostet {{preise.hypnose}}. Hypnose ersetzt keine ärztliche oder psychotherapeutische Behandlung und beinhaltet keine Heilversprechen. <a href="hypnose.html">Mehr dazu hier.</a></p></div>
+      </div>
+
+      <div class="f">
         <h3>Findet das in Düsseldorf statt oder online?</h3>
         <div class="a"><p>Beides. Wir sehen uns in meinen Räumen in Düsseldorf, oder wir machen es online, wenn dir das lieber ist oder der Weg zu weit wäre.</p></div>
       </div>
@@ -342,7 +347,112 @@ DATENSCHUTZ = '''
 </section>
 '''
 
+HYPNOSE = '''
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Hypnose</p>
+    <h1 style="max-width:14ch;">Der Weg<br><em>nach innen.</em></h1>
+    <p class="lead">Hypnose ist ein natürlicher Zustand tiefer Entspannung, in dem die Aufmerksamkeit nach innen gerichtet ist.</p>
+    <div class="horizon" aria-hidden="true"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <p class="eyebrow">Was Hypnose ist</p>
+    <div class="col">
+      <h2>Ein Zustand, den du kennst.</h2>
+      <p style="margin-top:1.5rem;">Diesen Zustand kennst du aus dem Alltag, zum Beispiel, wenn du beim Tagträumen oder in ein Buch vertieft die Zeit vergisst.</p>
+      <p>Im Coaching nutze ich diesen Zustand, um dir einen leichteren Zugang zu inneren Bildern, Gefühlen und Erinnerungen zu ermöglichen. Viele Muster und Überzeugungen laufen automatisch ab und sind uns im Alltag nicht bewusst. In der Hypnose kannst du sie in einem geschützten Rahmen wahrnehmen und neue Perspektiven entwickeln.</p>
+      <p>Eine besondere Form ist die Regressionshypnose. Dabei schauen wir behutsam auf Erfahrungen aus der Vergangenheit, die mit deinem aktuellen Anliegen in Verbindung stehen, und entwickeln einen neuen, entlastenden Umgang damit.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+  <div class="wrap reveal">
+    <p class="eyebrow">Was in der Trance geschieht</p>
+    <h2 class="col">Der innere Kritiker tritt zurück.</h2>
+    <div class="col" style="margin-top:1.5rem;">
+      <p>In der Trance treten der analysierende Verstand und der innere Kritiker etwas in den Hintergrund. Dadurch fällt es vielen Menschen leichter, sich auf neue Gedanken, Bilder und Möglichkeiten einzulassen. Alte Muster und innere Konflikte lassen sich in diesem Zustand ruhig betrachten und verändern.</p>
+      <p>Viele Menschen erleben Hypnose als tief entspannend. Sie kann dich dabei unterstützen, zur Ruhe zu kommen, dich selbst besser zu spüren und dein Wohlbefinden zu stärken.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <p class="eyebrow">So läuft eine Sitzung ab</p>
+    <h2 class="col">Hypnose ist Teamarbeit.</h2>
+    <div class="steps" style="margin-top:56px;">
+      <div class="step">
+        <span class="n">Schritt 1</span>
+        <h3>Anliegen und Ziel</h3>
+        <p>Zu Beginn sprechen wir über dein Anliegen und dein Ziel.</p>
+      </div>
+      <div class="step">
+        <span class="n">Schritt 2</span>
+        <h3>In die Trance</h3>
+        <p>Danach führe ich dich achtsam und in deinem Tempo in einen entspannten Zustand. Ich begleite dich mit Worten, Bildern oder gezielten Fragen. Du bleibst dabei jederzeit bei vollem Bewusstsein, kannst antworten und den Prozess aktiv mitgestalten.</p>
+      </div>
+      <div class="step">
+        <span class="n">Schritt 3</span>
+        <h3>Zurück in den Alltag</h3>
+        <p>Zum Abschluss verankern wir die neuen Erkenntnisse und Bilder, und du kommst gestärkt und erfrischt zurück in den Alltag.</p>
+      </div>
+    </div>
+    <div class="col" style="margin-top:clamp(40px,5vw,56px);color:var(--ink-soft);">
+      <p style="margin-top:0;">Es zeigt sich nur das, was du bereit bist anzuschauen, und du entscheidest selbst, welche Schritte du gehst. Der Schlüssel zur Veränderung liegt in dir. Trance ist ein vertrauter Zustand, der sich sicher und angenehm anfühlt.</p>
+    </div>
+    <p class="meta" style="max-width:620px;margin-top:40px;">Einzelsitzung · {{preise.hypnose_dauer}} · {{preise.hypnose}}</p>
+    <p class="small" style="max-width:620px;margin-top:2rem;font-size:.87rem;color:var(--ink-mute);">Hypnose ersetzt keine ärztliche oder psychotherapeutische Behandlung und beinhaltet keine Heilversprechen.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+  <div class="wrap reveal">
+    <p class="eyebrow">Themen</p>
+    <h2 class="col">Wobei ich dich im Coaching begleite.</h2>
+    <ul class="themen">
+      <li>Innere Blockaden und limitierende Glaubenssätze erkennen</li>
+      <li>Stress, Anspannung und Sorgen im Alltag</li>
+      <li>Selbstwert und Selbstvertrauen stärken</li>
+      <li>Mehr Gelassenheit und innere Ruhe</li>
+      <li>Emotionale Balance und ein achtsamer Umgang mit Gefühlen</li>
+      <li>Alte Muster und Verhaltensweisen verändern</li>
+      <li>Gewohnheiten, die dir nicht mehr dienen, loslassen</li>
+      <li>Persönliche Entwicklung und mehr Klarheit über deine Ziele</li>
+      <li>Verbindung zu dir selbst und deinen Bedürfnissen</li>
+      <li>Innere Ressourcen und Kraftquellen entdecken</li>
+      <li>Entspannung und Erholung im Alltag</li>
+      <li>Neue Perspektiven bei Veränderungen und Übergängen im Leben</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <p class="eyebrow">Kontakt</p>
+    <h2>Hypnose ist eine Einladung.</h2>
+    <p>Dich selbst tiefer zu entdecken und sanft an deinen Anliegen zu arbeiten. Ich freue mich, dich auf deinem Weg ein Stück zu begleiten.</p>
+    <div class="actions">
+      <a class="btn" href="index.html#kontakt">Kostenloses Erstgespräch</a>
+      <a class="btn btn-quiet" href="index.html">Zurück zur Startseite</a>
+    </div>
+  </div>
+</section>
+'''
+
 PAGES = {
+    'hypnose': (
+        'Hypnose in Düsseldorf — Andreia da Costa',
+        'Hypnose und Regressionshypnose im Coaching in Düsseldorf: ein natürlicher Zustand tiefer Entspannung, in dem Muster sichtbar werden und neue Perspektiven entstehen.',
+        HYPNOSE,
+    ),
     'portugues': (
         'Coaching em português em Düsseldorf — Andreia da Costa',
         'Life &amp; Business Coaching, coaching financeiro e retiros em português — em Düsseldorf e online. Primeira conversa gratuita.',

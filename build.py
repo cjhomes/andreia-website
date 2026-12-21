@@ -476,6 +476,49 @@ def schreibe_sitemap():
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(z) + '\n')
 
 
+# Adressen der alten Wix-Seite, die in den Suchmaschinen noch stehen.
+# Sie liefen bisher ins Leere (404) — jetzt führen sie auf die passende
+# neue Seite weiter. Schlüssel ist der alte Pfad, Wert das neue Ziel.
+UMZUEGE = {
+    'book-online': 'index.html#kontakt',
+    'service-page/kostenloses-erstgespräch-30-min': 'index.html#kontakt',
+    'service-page/innere-klarheit-4-x-60-min-1': 'index.html#pakete',
+    'service-page/reflexion-und-entwicklung-8-x-60-min': 'index.html#pakete',
+    'service-page/selbstbestimmte-ausrichtung-16-x-60-min': 'index.html#pakete',
+    'blank': 'datenschutz.html',
+    'blank-3': 'index.html#pakete',
+}
+
+
+def schreibe_umzuege():
+    """Weiterleitungsseiten für die alten Wix-Adressen."""
+    for alt, ziel in UMZUEGE.items():
+        tiefe = alt.count('/') + 1
+        hoch = '../' * tiefe
+        # Kanonisch ist die saubere Adresse ohne Sprungmarke; die Startseite
+        # läuft wie überall sonst unter / statt /index.html.
+        rein = ziel.split('#')[0].replace('index.html', '')
+        voll = 'https://%s/%s' % (DOMAIN, rein)
+        html = '''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diese Seite ist umgezogen — Andreia da Costa</title>
+<link rel="canonical" href="%s">
+<meta http-equiv="refresh" content="0; url=%s%s">
+</head>
+<body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1.2rem;color:#4A3A34;background:#FBF7F4;">
+<p>Diese Seite ist umgezogen.</p>
+<p><a href="%s%s">Weiter zur aktuellen Seite</a></p>
+</body>
+</html>
+''' % (voll, hoch, ziel, hoch, ziel)
+        ordner = os.path.join(OUT, *alt.split('/'))
+        os.makedirs(ordner, exist_ok=True)
+        open(os.path.join(ordner, 'index.html'), 'w', encoding='utf-8').write(html)
+
+
 def schreibe_robots():
     """Alles freigegeben — auch ausdrücklich für die KI-Dienste."""
     text = """# Alle Suchmaschinen und KI-Dienste dürfen diese Seite lesen.
@@ -519,6 +562,7 @@ if __name__ == '__main__':
 
     schreibe_sitemap()
     schreibe_robots()
+    schreibe_umzuege()
 
     for code, offen in sorted(set(FEHLT)):
         print('  ohne Übersetzung (%s): %s' % (code, offen))
