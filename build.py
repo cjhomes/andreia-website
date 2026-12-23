@@ -293,50 +293,110 @@ def teilen_html(slug, code, titel, beschreibung):
 <meta name="twitter:card" content="summary_large_image">'''
 
 
+def nur_zahl(text):
+    """'90 \u20ac' -> '90', 'ab 590 \u20ac' -> '590'. Leer, wenn keine Zahl drin steht."""
+    treffer = re.search(r'[\d.]+', (text or '').replace('.', ''))
+    return treffer.group(0) if treffer else ''
+
+
+def angebot(name, beschreibung, preis='', dauer='', ab=False):
+    """Ein Angebot fuer die strukturierten Angaben, mit Preis wenn bekannt."""
+    dienst = {'@type': 'Service', 'name': name, 'description': beschreibung,
+              'provider': {'@id': 'https://' + DOMAIN + '/#andreia'},
+              'areaServed': {'@type': 'City', 'name': 'D\u00fcsseldorf'}}
+    eintrag = {'@type': 'Offer', 'itemOffered': dienst,
+               'availableLanguage': ['de', 'en', 'pt']}
+    zahl = nur_zahl(preis)
+    if zahl:
+        spec = {'@type': 'UnitPriceSpecification',
+                'price': zahl, 'priceCurrency': 'EUR',
+                'valueAddedTaxIncluded': True}
+        if ab:
+            spec['@type'] = 'PriceSpecification'
+            spec['minPrice'] = zahl
+            del spec['price']
+        if dauer:
+            minuten = nur_zahl(dauer)
+            if minuten:
+                spec['referenceQuantity'] = {
+                    '@type': 'QuantitativeValue',
+                    'value': minuten, 'unitCode': 'MIN'}
+        eintrag['priceSpecification'] = spec
+        eintrag['priceCurrency'] = 'EUR'
+        if not ab:
+            eintrag['price'] = zahl
+    return eintrag
+
+
 def daten_html(slug, code):
-    """Strukturierte Angaben für Suchmaschinen und KI-Dienste.
+    """Strukturierte Angaben fuer Suchmaschinen und KI-Dienste.
 
     Bewusst ohne aggregateRating: Google erlaubt selbst ausgespielte
     Bewertungen zum eigenen Betrieb nicht als Rich Snippet.
+
+    Die Preise kommen aus inhalte.json und bleiben damit automatisch
+    im Gleichklang mit der sichtbaren Seite.
     """
     if slug != 'index' or code != 'de':
         return ''
     k = INHALTE['kontakt']
+    p = INHALTE['preise']
+    profile = [k['instagram'], 'https://www.google.com/maps?cid=' + GOOGLE_CID]
+    person = {
+        '@type': 'Person',
+        '@id': 'https://' + DOMAIN + '/#person',
+        'name': 'Andreia da Costa Jalali',
+        'alternateName': 'Andreia da Costa',
+        'jobTitle': 'Life & Business Coach',
+        'url': 'https://' + DOMAIN + '/',
+        'image': 'https://' + DOMAIN + '/assets/about.jpg',
+        'knowsLanguage': ['de', 'en', 'pt'],
+        'knowsAbout': ['Life Coaching', 'Business Coaching', 'Hypnose',
+                       'Regressionshypnose', 'Finanzcoaching', 'Retreats'],
+        'sameAs': profile,
+        'worksFor': {'@id': 'https://' + DOMAIN + '/#andreia'},
+    }
     daten = {
         '@context': 'https://schema.org',
         '@type': 'ProfessionalService',
         '@id': 'https://' + DOMAIN + '/#andreia',
-        'name': 'Andreia da Costa Jalali — Life & Business Coaching',
+        'name': 'Andreia da Costa Jalali \u2014 Life & Business Coaching',
         'alternateName': 'Andreia da Costa Coaching',
         'description': ('Life & Business Coaching, Hypnose, Finanzcoaching und '
-                        'Retreats in Düsseldorf und online.'),
+                        'Retreats in D\u00fcsseldorf und online.'),
         'url': 'https://' + DOMAIN + '/',
         'image': 'https://' + DOMAIN + '/assets/hero.jpg',
+        'logo': 'https://' + DOMAIN + '/assets/teilen.jpg',
         'email': k['email'],
         'telephone': k['telefon_anzeige'],
+        'priceRange': '\u20ac\u20ac',
+        'currenciesAccepted': 'EUR',
         'address': {'@type': 'PostalAddress', 'streetAddress': k['strasse'],
-                    'postalCode': k['ort'].split()[0], 'addressLocality': 'Düsseldorf',
+                    'postalCode': k['ort'].split()[0], 'addressLocality': 'D\u00fcsseldorf',
                     'addressRegion': 'NRW', 'addressCountry': 'DE'},
-        'areaServed': [{'@type': 'City', 'name': 'Düsseldorf'},
+        'areaServed': [{'@type': 'City', 'name': 'D\u00fcsseldorf'},
                        {'@type': 'Country', 'name': 'Deutschland'}],
         'availableLanguage': ['de', 'en', 'pt'],
-        'sameAs': [k['instagram'], 'https://www.google.com/maps?cid=' + GOOGLE_CID],
-        'founder': {'@type': 'Person', 'name': 'Andreia da Costa Jalali',
-                    'jobTitle': 'Life & Business Coach', 'url': 'https://' + DOMAIN + '/'},
+        'knowsLanguage': ['de', 'en', 'pt'],
+        'sameAs': profile,
+        'founder': person,
+        'employee': {'@id': 'https://' + DOMAIN + '/#person'},
         'makesOffer': [
-            {'@type': 'Offer', 'itemOffered': {'@type': 'Service',
-             'name': 'Life & Business Coaching',
-             'description': 'Einzelcoaching in Düsseldorf oder online.'}},
-            {'@type': 'Offer', 'itemOffered': {'@type': 'Service',
-             'name': 'Hypnose',
-             'description': 'Hypnose und Regressionshypnose im Coaching, '
-                            'in Düsseldorf oder online.'}},
-            {'@type': 'Offer', 'itemOffered': {'@type': 'Service',
-             'name': 'Finanzcoaching',
-             'description': 'Überblick über die eigenen Finanzen. Keine Anlageberatung.'}},
-            {'@type': 'Offer', 'itemOffered': {'@type': 'Service',
-             'name': 'Retreats',
-             'description': 'Wochenenden in kleiner Gruppe.'}},
+            angebot('Kostenloses Erstgespr\u00e4ch',
+                    'Unverbindliches Kennenlernen, telefonisch oder online.',
+                    '0 \u20ac', '30 Minuten'),
+            angebot('Life & Business Coaching',
+                    'Einzelcoaching in D\u00fcsseldorf oder online.',
+                    p.get('coaching', ''), p.get('coaching_dauer', '')),
+            angebot('Hypnose',
+                    'Hypnose und Regressionshypnose im Coaching, '
+                    'in D\u00fcsseldorf oder online.',
+                    p.get('hypnose', ''), p.get('hypnose_dauer', '')),
+            angebot('Finanzcoaching',
+                    '\u00dcberblick \u00fcber die eigenen Finanzen. Keine Anlageberatung.',
+                    p.get('finanzcoaching', ''), p.get('finanzcoaching_dauer', '')),
+            angebot('Retreats', 'Wochenenden in kleiner Gruppe.',
+                    p.get('retreat_ab', ''), '', ab=True),
         ],
     }
     return ('\n<script type="application/ld+json">'
@@ -548,6 +608,67 @@ Sitemap: https://%s/sitemap.xml
     open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(text)
 
 
+def schreibe_llms():
+    """llms.txt \u2014 eine kurze, zitierfaehige Zusammenfassung fuer KI-Dienste.
+
+    Die Datei ist eine junge Konvention (llmstxt.org). Sie kostet nichts und
+    gibt Sprachmodellen die Eckdaten in klarer Form, statt sie aus dem
+    Seitentext raten zu lassen. Alle Angaben kommen aus inhalte.json.
+    """
+    k = INHALTE['kontakt']
+    p = INHALTE['preise']
+    text = """# Andreia da Costa Jalali \u2014 Life & Business Coaching
+
+> Life & Business Coaching, Hypnose, Finanzcoaching und Retreats in D\u00fcsseldorf
+> und online. Gespr\u00e4che auf Deutsch, Portugiesisch und Englisch.
+> Das Erstgespr\u00e4ch ist kostenlos.
+
+## Wer
+
+Andreia da Costa Jalali, auch als Andreia da Costa gef\u00fchrt, ist Life & Business
+Coach in D\u00fcsseldorf. Sie arbeitet im Einzelcoaching, mit Hypnose und
+Regressionshypnose, im Finanzcoaching und in Retreats f\u00fcr kleine Gruppen.
+Sie ist \u00fcber CertyCoach zertifiziert.
+
+## Wo
+
+{strasse}, {ort}, Deutschland. Termine vor Ort in D\u00fcsseldorf oder online.
+
+## Preise
+
+- Erstgespr\u00e4ch: kostenlos, 30 Minuten
+- Einzelsitzung Coaching: {coaching} f\u00fcr {coaching_dauer}
+- Hypnose: {hypnose} f\u00fcr {hypnose_dauer}
+- Finanzcoaching: {finanzcoaching} f\u00fcr {finanzcoaching_dauer}
+- Retreats: {retreat_ab}
+
+## Abgrenzung
+
+Coaching ersetzt keine \u00e4rztliche oder psychotherapeutische Behandlung.
+Finanzcoaching ist keine Anlageberatung.
+
+## Seiten
+
+- [Startseite](https://{domain}/): Angebot, Pakete, Stimmen, Kontakt
+- [Hypnose](https://{domain}/hypnose.html): Ablauf einer Sitzung und Themen
+- [Finanzcoaching](https://{domain}/finanzcoaching.html): Inhalt und Ablauf
+- [Fragen und Antworten](https://{domain}/fragen.html): Preise, Ablauf, Vertraulichkeit
+- [Englisch](https://{domain}/en/), [Portugiesisch](https://{domain}/pt/)
+
+## Kontakt
+
+E-Mail: {email}
+Telefon: {telefon}
+""".format(domain=DOMAIN, strasse=k['strasse'], ort=k['ort'],
+           email=k['email'], telefon=k['telefon_anzeige'],
+           coaching=p.get('coaching', ''), coaching_dauer=p.get('coaching_dauer', ''),
+           hypnose=p.get('hypnose', ''), hypnose_dauer=p.get('hypnose_dauer', ''),
+           finanzcoaching=p.get('finanzcoaching', ''),
+           finanzcoaching_dauer=p.get('finanzcoaching_dauer', ''),
+           retreat_ab=p.get('retreat_ab', ''))
+    open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write(text)
+
+
 if __name__ == '__main__':
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -567,6 +688,7 @@ if __name__ == '__main__':
 
     schreibe_sitemap()
     schreibe_robots()
+    schreibe_llms()
     schreibe_umzuege()
 
     for code, offen in sorted(set(FEHLT)):
